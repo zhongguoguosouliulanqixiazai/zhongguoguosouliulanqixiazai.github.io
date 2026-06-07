@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国国搜浏览器 - 国搜天下·可信浏览</title>
+    <meta name="description" content="中国国搜浏览器是一款国家信息搜索专用浏览器，聚合权威信息源、官方认证搜索、安全可信，让每一次搜索都有据可依。">
+    <meta name="keywords" content="中国国搜浏览器,国搜浏览器,国家搜索,权威搜索,可信浏览器,官方认证">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇨🇳</text></svg>">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root{--red:#D32F2F;--gold:#FFD700;--cream:#FFF8E1;--card:#fff;--text:#1A1A1A;--text2:#6B7280;--radius:12px}
+        html{scroll-behavior:smooth}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.6;overflow-x:hidden;background:var(--cream)}
+        a{text-decoration:none;color:inherit}
+        .container{max-width:1000px;margin:0 auto;padding:0 24px}
+
+        .hero{min-height:100vh;display:flex;align-items:center;position:relative;background:linear-gradient(135deg,#FFF8E1 0%,#FFEBEE 20%,#FFF8E1 100%);overflow:hidden}
+        .hero-glow{position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(211,47,47,.03),transparent 60%);z-index:0}
+        .hero .container{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:80px;padding-bottom:80px}
+        .hero h1{font-size:44px;font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:12px}
+        .hero h1 em{font-style:normal;color:var(--red)}
+        .hero .auth-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(211,47,47,.06);border:1px solid rgba(211,47,47,.08);padding:4px 14px;border-radius:50px;font-size:12px;color:var(--red);margin-bottom:16px}
+        .hero p{font-size:15px;color:var(--text2);max-width:400px;margin-bottom:28px}
+        .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:8px;font-size:15px;font-weight:600;transition:all .3s ease;cursor:pointer;border:none;font-family:inherit}
+        .btn-guo{background:var(--red);color:#fff;box-shadow:0 4px 16px rgba(211,47,47,.12)}
+        .btn-guo:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(211,47,47,.2)}
+        .btn-guo svg{width:18px;height:18px}
+        .btn-outline-guo{background:transparent;border:1.5px solid rgba(211,47,47,.1);color:var(--red)}
+        .btn-outline-guo:hover{background:rgba(211,47,47,.04);transform:translateY(-2px)}
+
+        .hero-visual{display:flex;justify-content:center;align-items:center}
+        .guo-seal{width:200px;height:200px;position:relative;display:flex;align-items:center;justify-content:center}
+        .guo-seal .ring-outer{position:absolute;width:100%;height:100%;border-radius:50%;border:2px solid rgba(211,47,47,.06)}
+        .guo-seal .ring-inner{position:absolute;width:75%;height:75%;border-radius:50%;border:1px solid rgba(255,215,0,.08)}
+        .guo-seal .seal-icon{font-size:56px;position:relative;z-index:1;filter:drop-shadow(0 2px 12px rgba(211,47,47,.04))}
+
+        .features{padding:70px 0;background:var(--card)}
+        .section-header{text-align:center;margin-bottom:36px}
+        .section-header h2{font-size:26px;font-weight:800;margin-bottom:6px}
+        .section-header h2 em{font-style:normal;color:var(--red)}
+        .section-header p{font-size:14px;color:var(--text2);max-width:400px;margin:0 auto}
+
+        .guo-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:550px;margin:0 auto}
+        .gf{background:var(--cream);border-radius:var(--radius);padding:24px;text-align:center;transition:all .3s}
+        .gf:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.02)}
+        .gf .icon{font-size:24px;margin-bottom:8px}
+        .gf h4{font-size:15px;font-weight:700;margin-bottom:4px}
+        .gf p{font-size:13px;color:var(--text2)}
+
+        .download-area{padding:70px 0;background:linear-gradient(135deg,var(--red),#B71C1C);text-align:center}
+        .download-area h2{font-size:26px;font-weight:800;color:#fff;margin-bottom:6px}
+        .download-area p{font-size:14px;color:rgba(255,255,255,.3);margin-bottom:26px}
+        .dl-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+        .dl-btns .btn{min-width:180px;justify-content:center;padding:14px 28px}
+        .btn-white-guo{background:#fff;color:var(--red)}
+        .btn-white-guo:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+        .btn-ghost-guo{background:rgba(255,255,255,.05);color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.05)}
+        .btn-ghost-guo:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateY(-2px)}
+        .dl-sub{margin-top:10px;font-size:12px;color:rgba(255,255,255,.12)}
+
+        .footer{padding:30px 0;background:var(--card);border-top:1px solid #FFEBEE;text-align:center;font-size:13px;color:var(--text2)}
+        .footer-links{display:flex;justify-content:center;gap:20px;margin-bottom:6px;flex-wrap:wrap;list-style:none}
+        .footer-links a:hover{color:var(--red)}
+
+        @media(max-width:1024px){.hero .container{grid-template-columns:1fr;text-align:center}.hero p{margin:0 auto 28px}.hero-actions{justify-content:center}.hero-visual{order:-1}}
+        @media(max-width:768px){.hero h1{font-size:34px}.hero .container{padding-top:60px;padding-bottom:40px}.guo-feats{grid-template-columns:1fr}.features,.download-area{padding:60px 0}.section-header h2{font-size:22px}.dl-btns{flex-direction:column;align-items:center}}
+    </style>
+</head>
+<body>
+<div class="hero-glow"></div>
+<section class="hero" aria-label="中国国搜浏览器">
+    <div class="container">
+        <div class="hero-content">
+            <div class="auth-badge">🇨🇳 权威信息 · 安全可信</div>
+            <h1><em>中国国搜</em>浏览器<br>可信之选</h1>
+            <p>聚合权威信息源、官方认证搜索结果、安全可信浏览环境。让每一次搜索都有据可依，让每一条信息都可追溯。</p>
+            <div class="hero-actions">
+                <a href="https://www.xiazai.889988.info/" rel="nofollow" class="btn btn-guo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>PC 版下载</a>
+                <a href="https://www.xiazai.889988.info/" rel="nofollow" class="btn btn-outline-guo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>移动版下载</a>
+            </div>
+        </div>
+        <div class="hero-visual"><div class="guo-seal"><div class="ring-outer"></div><div class="ring-inner"></div><div class="seal-icon">🇨🇳</div></div></div>
+    </div>
+</section>
+<section class="features" aria-label="国搜特色">
+    <div class="container">
+        <div class="section-header"><h2><em>中国国搜</em> 三大承诺</h2><p>权威、可信、安全</p></div>
+        <div class="guo-feats">
+            <div class="gf"><div class="icon">📡</div><h4>权威信息源</h4><p>聚合官方认证的权威信息渠道</p></div>
+            <div class="gf"><div class="icon">✅</div><h4>可信搜索</h4><p>搜索结果经过审核，杜绝虚假信息</p></div>
+            <div class="gf"><div class="icon">🛡️</div><h4>安全防护</h4><p>国家级安全标准，数据加密传输</p></div>
+            <div class="gf"><div class="icon">📋</div><h4>信息溯源</h4><p>每条信息均可追溯来源，有据可查</p></div>
+        </div>
+    </div>
+</section>
+<section class="download-area" id="download" aria-label="下载中国国搜浏览器">
+    <div class="container">
+        <h2>下载中国国搜浏览器</h2><p>可信之选，值得信赖</p>
+        <div class="dl-btns">
+            <a href="https://www.xiazai.889988.info/" rel="nofollow" class="btn btn-white-guo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>PC 版下载</a>
+            <a href="https://www.xiazai.889988.info/" rel="nofollow" class="btn btn-ghost-guo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>移动版下载</a>
+        </div>
+        <div class="dl-sub">支持 Windows / macOS / iOS / Android</div>
+    </div>
+</section>
+<footer class="footer"><div class="container"><ul class="footer-links"><li><a href="/">首页</a></li><li><a href="https://www.xiazai.889988.info/" rel="nofollow">下载中心</a></li><li><a href="/privacy">隐私政策</a></li><li><a href="/terms">用户协议</a></li><li><a href="/contact">联系我们</a></li></ul><p>&copy; 2026 中国国搜浏览器. All rights reserved.</p></div></footer>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script><script>LA.init({id:"Ju40pEfBnabx2cSK",ck:"Ju40pEfBnabx2cSK"})</script>
+</body>
+</html>
